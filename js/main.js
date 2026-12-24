@@ -59,13 +59,16 @@
   // ---------- Active section in the sidebar ----------
   const sectionLinks = $$('.side-link[data-section]');
   const sections = sectionLinks.map((l) => document.getElementById(l.dataset.section)).filter(Boolean);
+  // On desktop the page scrolls inside its floating panel; on mobile the window scrolls.
+  const page = $('.page');
   const setActive = () => {
-    const y = window.scrollY + window.innerHeight * 0.35;
+    const line = window.innerHeight * 0.35;
     let current = sections[0];
-    sections.forEach((s) => { if (s.offsetTop <= y) current = s; });
+    sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s; });
     sectionLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.section === current.id));
   };
   setActive();
+  page.addEventListener('scroll', setActive, { passive: true });
   window.addEventListener('scroll', setActive, { passive: true });
   window.addEventListener('resize', setActive);
 
