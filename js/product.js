@@ -1,7 +1,7 @@
 // Drafty Labs — product page: fills in the template named in ?t=
 (() => {
   const products = {
-    'glitch-fx':    { name: 'Glitch FX',    price: '$9',  free: false },
+    'glitch-fx':    { name: 'Glitch Photoshop Effect', price: '$9',  free: false },
     'vhs-text':     { name: 'VHS Text Photoshop Effect', price: 'Free', free: true },
     'grunge-type':  { name: 'Grungy Text Photoshop Effect', price: 'Free', free: true },
     'fluted-glass': { name: 'Fluted Glass Photoshop Effect', price: '$12', free: false },
