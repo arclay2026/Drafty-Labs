@@ -49,7 +49,7 @@
         shown++;
       }
     });
-    empty.hidden = shown > 0;
+    if (empty) empty.hidden = shown > 0;
   };
 
   const applyFilter = (f) => { filter = f; render(); };
@@ -62,6 +62,7 @@
   // On desktop the page scrolls inside its floating panel; on mobile the window scrolls.
   const page = $('.page');
   const setActive = () => {
+    if (!sections.length) return;
     const line = window.innerHeight * 0.35;
     let current = sections[0];
     sections.forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s; });
@@ -85,5 +86,6 @@
     io ? io.observe(el) : el.classList.add('is-in');
   });
 
-  $('#year').textContent = new Date().getFullYear();
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
 })();

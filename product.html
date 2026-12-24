@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drafty Labs</title>
+  <meta name="description" content="Premium and free Photoshop templates: text effects built with smart objects, clean layers and high-res output.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261224161216">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Mobile top bar (sidebar becomes a drawer below 1024px) -->
+  <div class="topbar">
+    <a href="index.html#top" class="topbar__logo" aria-label="Drafty Labs home">
+      <img src="assets/logo.svg" alt="Drafty Labs" class="logo-img" width="150" height="36">
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><span></span><span></span></button>
+  </div>
+  <div class="scrim" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Site">
+    <div class="sidebar__head">
+      <a href="index.html#top" class="sidebar__logo" aria-label="Drafty Labs home">
+        <img src="assets/logo.svg" alt="Drafty Labs" class="logo-img" width="150" height="36">
+      </a>
+      <button class="sidebar__close" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar__body">
+    <nav class="side-nav" aria-label="Primary">
+      <a href="index.html#top" class="side-link" data-section="top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z" /></svg>Home
+      </a>
+      <a href="index.html#library" class="side-link" data-section="library" data-jump="all">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>All templates
+      </a>
+      <a href="index.html#library" class="side-link" data-jump="effects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13M8.5 19h7"/></svg>Text effects
+      </a>
+      <a href="index.html#library" class="side-link" data-jump="free">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>Free downloads
+      </a>
+
+      <span class="side-nav__gap" aria-hidden="true"></span>
+      <a href="index.html#inside" class="side-link" data-section="inside">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg>Inside the file
+      </a>
+      <a href="index.html#pricing" class="side-link" data-section="pricing">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5V5a1 1 0 011-1h7.5L20 11.5 12.5 19z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg>Pricing
+      </a>
+      <a href="#" class="side-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12.5h5M10 16h5"/></svg>License
+      </a>
+    </nav>
+
+    <div class="sidebar__foot">
+      <a href="index.html#library" class="drop" data-jump="free">
+        <img src="assets/templates/VHS%20Text%20Effect.png" alt="" width="64" height="48">
+        <span>
+          <span class="drop__title">VHS Text is free</span>
+        </span>
+        <span class="drop__arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="index.html#pricing" class="btn btn--accent btn--block btn--sm">Get All-Access</a>
+      <div class="sidebar__meta">
+        <a href="#">Sign in</a>
+        <span class="sidebar__social">
+          <a href="#">IG</a><a href="#">YT</a><a href="#">BE</a>
+        </span>
+      </div>
+    </div>
+    </div>
+  </aside>
+
+  <div class="page">
+  <main id="main">
+    <section class="product">
+      <div class="wrap">
+        <img id="banner" class="product__banner" src="" alt="" width="2704" height="1418">
+        <div class="product__details">
+          <h1 id="name" class="product__name"></h1>
+          <div class="product__buy">
+            <span id="price" class="price"></span>
+            <a id="cta" href="#" class="btn btn--accent"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <script src="js/product.js?v=20261224161216" defer></script>
+  <script src="js/main.js?v=20261224161216" defer></script>
+</body>
+</html>
