@@ -252,12 +252,13 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   background: #fff; color: var(--paper); border: 0;
   opacity: 0; transition: opacity .25s var(--ease), background .2s, color .2s;
 }
-.save svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.save svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .card:hover .save, .save:focus-visible { opacity: 1; }
 /* touch screens have no hover: keep it visible */
 @media (hover: none) { .save { opacity: 1; } }
 /* saved: stays visible, blue */
 .save.is-saved { opacity: 1; background: var(--blue); color: #fff; }
+.save.is-saved svg { fill: currentColor; }
 .grid__empty-saved { color: var(--muted); font-size: 15px; padding: 24px 0; }
 .card__body { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; height: var(--nh); }
 .card__body h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; font-size: 19px; font-weight: 500; line-height: 1.4; padding-bottom: .1em; }
