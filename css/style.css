@@ -192,21 +192,13 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .burger span:first-child { top: 16px; }
 .burger span:last-child { top: 23px; }
 
-/* ---------- marquee ---------- */
-.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 22px 0; }
-.marquee__track { display: flex; width: max-content; align-items: center; gap: 36px; animation: marquee 38s linear infinite; }
-.marquee span { font-size: clamp(36px, 5vw, 76px); letter-spacing: -0.045em; font-weight: 500; white-space: nowrap; }
-.marquee span:nth-of-type(even) { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--muted); }
-.marquee i { font-style: normal; color: var(--blue); font-size: clamp(20px, 2.4vw, 36px); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
 /* ---------- section heads ---------- */
 .section-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
 .h2 { font-size: clamp(38px, 8cqi, 104px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 500; }
 .section-head__note { color: var(--muted); max-width: 420px; justify-self: end; font-size: 15px; }
 
 /* ---------- library ---------- */
-.library { padding: clamp(80px, 10vw, 150px) 0; }
+.library { padding: clamp(48px, 6vw, 96px) 0 clamp(80px, 10vw, 150px); }
 .filters { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 28px; }
 .filters__group { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
