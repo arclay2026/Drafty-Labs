@@ -117,7 +117,6 @@ body { background: var(--shell); }
   overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
   scroll-behavior: smooth;
   background: var(--ink);
-  border: 1px solid var(--line);
   border-radius: var(--panel-radius);
   scrollbar-width: thin; scrollbar-color: rgba(17,17,20,.22) transparent;
 }
@@ -131,7 +130,6 @@ body { background: var(--shell); }
   display: flex; flex-direction: column;
   padding: 26px 18px 20px;
   background: var(--ink);
-  border: 1px solid var(--line);
   border-radius: var(--panel-radius);
   overflow-y: auto; overscroll-behavior: contain;
   scrollbar-width: none;
