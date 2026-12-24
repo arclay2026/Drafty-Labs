@@ -7,7 +7,7 @@
     'fluted-glass': { name: 'Fluted Glass Photoshop Effect', price: '$12', free: false },
     'blaze':        { name: 'Blaze',        price: '$9',  free: false },
     'xerox-print':  { name: 'Xerox Print Photoshop Effect', price: '$9',  free: false },
-    'motion-blur':  { name: 'Motion Blur',  price: '$9',  free: false },
+    'motion-blur':  { name: 'Motion Blur Photoshop Effect', price: '$9',  free: false },
   };
 
   const slug = new URLSearchParams(location.search).get('t');
