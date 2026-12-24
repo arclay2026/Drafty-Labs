@@ -164,7 +164,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   font-size: 16.5px; font-weight: 600; color: var(--text-2);
   transition: background .2s, color .2s;
 }
-.side-link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .75; }
+.side-link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; opacity: .85; }
 .side-link:hover { background: var(--ink-3); color: var(--paper); }
 .side-link.is-active { background: var(--ink-3); color: var(--paper); }
 .side-link.is-active svg { opacity: 1; color: var(--blue); }
@@ -189,7 +189,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .topbar { display: none; }
 .scrim { position: fixed; inset: 0; z-index: 55; background: rgba(17,17,20,.28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
 .burger { width: 40px; height: 40px; position: relative; }
-.burger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: var(--paper); }
+.burger span { position: absolute; left: 10px; right: 10px; height: 2.2px; border-radius: 2px; background: var(--paper); }
 .burger span:first-child { top: 16px; }
 .burger span:last-child { top: 23px; }
 
@@ -252,7 +252,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   background: #fff; color: var(--paper); border: 0;
   opacity: 0; transition: opacity .25s var(--ease), background .2s, color .2s;
 }
-.save svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.save svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .card:hover .save, .save:focus-visible { opacity: 1; }
 /* touch screens have no hover: keep it visible */
 @media (hover: none) { .save { opacity: 1; } }
