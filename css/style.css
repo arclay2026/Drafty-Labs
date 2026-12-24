@@ -23,6 +23,7 @@
 
   --pad: clamp(28px, 9vw, 200px);
   --side: 264px;
+  --head-h: 76px;   /* logo panel height */
   --gap: 12px;
   --panel-radius: 15px;
   --shell: #ebebed;
@@ -134,7 +135,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .sidebar__head {
   flex: none;
   display: flex; align-items: center; justify-content: space-between;
-  height: 76px; padding: 0 18px 0 26px;
+  height: var(--head-h); padding: 0 18px 0 28px;   /* logo lines up with the nav icons */
   background: var(--ink);
   border-radius: var(--panel-radius) var(--panel-radius) 0 0;
 }
@@ -179,7 +180,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .drop__title { font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .drop__arrow { color: var(--muted); padding-right: 6px; transition: transform .3s var(--ease); }
 .drop:hover .drop__arrow { transform: translateX(3px); color: var(--paper); }
-.sidebar__meta { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 0; font-size: 13px; color: var(--muted); }
+.sidebar__meta { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px 0; font-size: 13px; color: var(--muted); }
 .sidebar__meta a:hover { color: var(--paper); }
 .sidebar__social { display: flex; gap: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; }
 
@@ -198,10 +199,15 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 
 /* ---------- library ---------- */
 .library { padding: clamp(48px, 6vw, 96px) 0 clamp(80px, 10vw, 150px); }
+/* desktop: first row starts level with the sidebar nav panel */
+@media (min-width: 1024px) { .library { padding-top: calc(var(--head-h) + var(--gap)); } }
 
-/* 3 columns; images keep their true shape, so cards stack tightly (masonry) */
-.grid { columns: 3; column-gap: clamp(14px, 1.6vw, 24px); }
-.grid .card { break-inside: avoid; margin-bottom: clamp(28px, 3vw, 44px); }
+/* 3 columns; each row holds one image shape (tall or wide), so rows line up exactly */
+.grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) clamp(14px, 1.6vw, 24px);
+  align-items: end;   /* names sit on one line per row */
+}
 .card { animation: cardIn .6s var(--ease) both; }
 .card[hidden] { display: none; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
@@ -309,7 +315,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   .inside__in { grid-template-columns: 1fr; }
 }
 @media (max-width: 1180px) {
-  .grid { columns: 2; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1023px) {
   /* phones / tablets: page flows normally, sidebar becomes a floating drawer */
@@ -337,7 +343,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 @media (max-width: 760px) {
   .section-head { grid-template-columns: 1fr; }
   .section-head__note { justify-self: start; }
-  .grid { columns: 1; }
+  .grid { grid-template-columns: 1fr; }
   .ps__body { grid-template-columns: 1fr; }
   .ps__layers { border-left: 0; border-top: 1px solid #2f2f33; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); }
