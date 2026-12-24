@@ -13,7 +13,6 @@
     burger.setAttribute('aria-expanded', String(open));
     scrim.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) $('#search').focus({ preventScroll: true });
   };
   burger.addEventListener('click', () => setDrawer(true));
   $('.sidebar__close').addEventListener('click', () => setDrawer(false));
@@ -26,15 +25,13 @@
     a.addEventListener('click', () => { if (drawerQuery.matches) setDrawer(false); })
   );
 
-  // ---------- Library: filters + search ----------
+  // ---------- Library filters ----------
   const chips = $$('.chip[data-filter]');
   const cards = $$('#grid .card');
   const empty = $('.grid__empty');
-  const search = $('#search');
   let filter = 'all';
 
   const render = () => {
-    const q = search.value.trim().toLowerCase();
     chips.forEach((c) => {
       const on = c.dataset.filter === filter;
       c.classList.toggle('is-active', on);
@@ -42,10 +39,7 @@
     });
     let shown = 0;
     cards.forEach((card) => {
-      const text = card.textContent.toLowerCase();
-      const match =
-        (filter === 'all' || card.dataset.cat === filter || card.dataset.tier === filter) &&
-        (!q || text.includes(q));
+      const match = filter === 'all' || card.dataset.cat === filter || card.dataset.tier === filter;
       card.hidden = !match;
       if (match) {
         card.style.animation = 'none';
@@ -56,35 +50,11 @@
       }
     });
     empty.hidden = shown > 0;
-    empty.textContent = q
-      ? `No templates match “${search.value.trim()}”.`
-      : 'Nothing here yet — new drops land every month.';
   };
 
   const applyFilter = (f) => { filter = f; render(); };
   chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
   $$('[data-jump]').forEach((a) => a.addEventListener('click', () => applyFilter(a.dataset.jump)));
-
-  // Search filters the library live and brings it into view
-  let scrolled = false;
-  search.addEventListener('input', () => {
-    render();
-    if (!scrolled && search.value.trim()) {
-      $('#library').scrollIntoView({ behavior: 'smooth' });
-      scrolled = true;
-    }
-    if (!search.value.trim()) scrolled = false;
-  });
-  search.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { $('#library').scrollIntoView({ behavior: 'smooth' }); if (drawerQuery.matches) setDrawer(false); }
-  });
-  // Press "/" anywhere to jump to search
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) {
-      e.preventDefault();
-      if (drawerQuery.matches) setDrawer(true); else search.focus();
-    }
-  });
 
   // ---------- Active section in the sidebar ----------
   const sectionLinks = $$('.side-link[data-section]');
