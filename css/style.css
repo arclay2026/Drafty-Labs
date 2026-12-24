@@ -218,9 +218,8 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 .card__media:hover .card__view, .card__media:focus-visible .card__view { opacity: 1; transform: none; }
-.card__body { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-top: 14px; }
+.card__body { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; }
 .card__body h3 { font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
-.card__body .mono { color: var(--muted); margin-top: 6px; font-size: 10.5px; }
 .price { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; padding-top: 1px; }
 .price--free { color: var(--blue); }
 .grid__empty { color: var(--muted); padding: 60px 0; text-align: center; }
