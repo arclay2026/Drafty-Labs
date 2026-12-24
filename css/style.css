@@ -165,7 +165,6 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .side-link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; opacity: .75; }
 .side-link:hover { background: var(--ink-3); color: var(--paper); }
 .side-link.is-active { background: var(--ink-3); color: var(--paper); }
-.side-link.is-active::before { content: ""; position: absolute; left: -11px; top: 9px; bottom: 9px; width: 2px; border-radius: 2px; background: var(--blue); }
 .side-link.is-active svg { opacity: 1; color: var(--blue); }
 
 .sidebar__foot { margin-top: auto; padding-top: 28px; display: grid; gap: 12px; }
