@@ -23,7 +23,8 @@
 
   --pad: clamp(28px, 9vw, 200px);
   --side: 264px;
-  --head-h: 76px;   /* logo panel height */
+  --head-h: 76px;
+  --nh: 46px;       /* name row under each template */   /* logo panel height */
   --gap: 12px;
   --panel-radius: 15px;
   --shell: #ebebed;
@@ -205,11 +206,28 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 /* Justified rows: tall and wide images mixed. Each card grows in proportion to its
    image ratio (--r), so every image in a row has exactly the same height and the
    row runs flush edge to edge. Nothing is cropped. */
-.grid { display: grid; gap: clamp(28px, 3vw, 44px); }
+.grid { display: grid; gap: clamp(14px, 1.6vw, 24px); }   /* same gap between blocks as inside them */
 .grid__row { display: flex; gap: clamp(14px, 1.6vw, 24px); }
-.grid__row:not(:has(.card:not([hidden]))) { display: none; }
+.grid__row:not(:has(.card:not([hidden]))), .bento:not(:has(.card:not([hidden]))) { display: none; }
+
+/* Photo-first block: a big photo effect on each side, the three text effects
+   stacked smaller in the middle. The middle column width is solved so the stack
+   (3 images + 3 names + 2 gaps) ends exactly where the photos (1 image + 1 name) end:
+   b = (W - 5g - 3n) / (1 + 1.5 * 3 / wideRatio). */
+.bento {
+  --g: clamp(14px, 1.6vw, 24px);
+  display: grid; gap: var(--g); align-items: start;
+  grid-template-columns: 1fr calc((100% - 5 * var(--g) - 3 * var(--nh)) / 3.359835) 1fr;
+}
+.bento .card--tall:first-child { grid-column: 1; grid-row: 1 / span 3; }
+.bento .card--tall:last-child  { grid-column: 3; grid-row: 1 / span 3; }
+.bento .card--wide { grid-column: 2; }
+/* while filtering, fall back to a simple 3-column grid */
+.bento:has(.card[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bento:has(.card[hidden]) .card { grid-column: auto; grid-row: auto; }
 .grid__row .card { flex: var(--r) 1 0; min-width: 0; }
 .card { animation: cardIn .6s var(--ease) both; }
+.card__media img { aspect-ratio: var(--r); }
 .card[hidden] { display: none; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
 /* the full image, no frame, no crop */
@@ -224,7 +242,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   transition: opacity .35s var(--ease), transform .35s var(--ease);
 }
 .card__media:hover .card__view, .card__media:focus-visible .card__view { opacity: 1; transform: none; }
-.card__body { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; }
+.card__body { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; height: var(--nh); }
 .card__body h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.4; padding-bottom: .1em; }
 .price { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; padding-top: 1px; }
 .price--free { color: var(--blue); }
@@ -345,6 +363,8 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   .section-head__note { justify-self: start; }
   .grid__row { flex-direction: column; gap: clamp(28px, 3vw, 44px); }
   .grid__row .card { flex: none; }
+  .bento, .bento:has(.card[hidden]) { grid-template-columns: 1fr; gap: clamp(28px, 3vw, 44px); }
+  .bento .card { grid-column: auto !important; grid-row: auto !important; }
   .ps__body { grid-template-columns: 1fr; }
   .ps__layers { border-left: 0; border-top: 1px solid #2f2f33; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); }
