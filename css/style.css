@@ -215,21 +215,15 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .chip.is-active .dot { background: var(--ink); }
 .chip.is-active .dot--free { background: var(--blue); }
 
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(14px, 1.6vw, 24px); }
+/* 3 columns; images keep their true shape, so cards stack tightly (masonry) */
+.grid { columns: 3; column-gap: clamp(14px, 1.6vw, 24px); }
+.grid .card { break-inside: avoid; margin-bottom: clamp(28px, 3vw, 44px); }
 .card { animation: cardIn .6s var(--ease) both; }
 .card[hidden] { display: none; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
-/* every card has the same frame; the whole image sits inside it, never cropped */
-.card__media {
-  position: relative; display: grid; place-items: center;
-  aspect-ratio: 4 / 5; padding: 7%;
-  overflow: hidden; border-radius: 12px; background: var(--ink-3);
-}
-.card__media img {
-  width: 100%; height: 100%; object-fit: contain;
-  border-radius: 4px;
-  transition: transform .8s var(--ease);
-}
+/* the full image, no frame, no crop */
+.card__media { position: relative; display: block; overflow: hidden; border-radius: 10px; }
+.card__media img { width: 100%; height: auto; transition: transform .8s var(--ease); }
 .card__media:hover img { transform: scale(1.03); }
 .card__view {
   position: absolute; left: 16px; bottom: 16px;
@@ -332,7 +326,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   .inside__in { grid-template-columns: 1fr; }
 }
 @media (max-width: 1180px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+  .grid { columns: 2; }
 }
 @media (max-width: 1023px) {
   /* phones / tablets: page flows normally, sidebar becomes a floating drawer */
@@ -360,7 +354,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 @media (max-width: 760px) {
   .section-head { grid-template-columns: 1fr; }
   .section-head__note { justify-self: start; }
-  .grid { grid-template-columns: 1fr; }
+  .grid { columns: 1; }
   .ps__body { grid-template-columns: 1fr; }
   .ps__layers { border-left: 0; border-top: 1px solid #2f2f33; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); }
