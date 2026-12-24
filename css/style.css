@@ -225,7 +225,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 }
 .card__media:hover .card__view, .card__media:focus-visible .card__view { opacity: 1; transform: none; }
 .card__body { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; }
-.card__body h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
+.card__body h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.4; padding-bottom: .1em; }
 .price { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; padding-top: 1px; }
 .price--free { color: var(--blue); }
 .grid__empty { color: var(--muted); padding: 60px 0; text-align: center; }
