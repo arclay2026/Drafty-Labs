@@ -5,13 +5,13 @@
 
 :root {
   /* light mode: --ink = page background, --paper = main text */
-  --ink: #f4f2ed;
-  --ink-2: #ecE9e2;
-  --ink-3: #e3e0d8;
+  --ink: #ffffff;
+  --ink-2: #f6f6f7;
+  --ink-3: #eeeef0;
   --paper: #111114;
-  --text-2: #3c3b38;
-  --muted: #75736e;
-  --faint: #a19e97;
+  --text-2: #3a3a3f;
+  --muted: #717177;
+  --faint: #a3a3a9;
   --line: rgba(17, 17, 20, 0.11);
   --line-2: rgba(17, 17, 20, 0.22);
   --blue: #0a6cf0;
@@ -25,7 +25,7 @@
   --side: 264px;
   --gap: 12px;
   --panel-radius: 15px;
-  --shell: #e3e0d8;
+  --shell: #ebebed;
   --radius: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -318,8 +318,8 @@ body { background: var(--shell); }
 .plan li { padding-left: 24px; position: relative; font-size: 15px; }
 .plan li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-size: 11px; color: var(--blue); }
 .plan--feature { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.plan--feature .plan__name, .plan--feature .plan__price small { color: rgba(244,242,237,.55); }
-.plan--feature .plan__desc { color: rgba(244,242,237,.78); border-color: rgba(244,242,237,.16); }
+.plan--feature .plan__name, .plan--feature .plan__price small { color: rgba(255,255,255,.55); }
+.plan--feature .plan__desc { color: rgba(255,255,255,.78); border-color: rgba(255,255,255,.16); }
 .plan--feature li::before { color: var(--blue); }
 
 /* ---------- statement ---------- */
@@ -371,7 +371,7 @@ body { background: var(--shell); }
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 50; height: 64px; padding: 0 calc(var(--pad) - 10px) 0 var(--pad);
-    background: rgba(244, 242, 237, 0.82);
+    background: rgba(255, 255, 255, 0.82);
     backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
     border-bottom: 1px solid var(--line);
   }
