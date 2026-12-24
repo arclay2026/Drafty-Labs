@@ -25,10 +25,18 @@
     a.addEventListener('click', () => { if (drawerQuery.matches) setDrawer(false); })
   );
 
+  // ---------- Saved list (kept in this browser) ----------
+  const KEY = 'drafty-saved';
+  let saved;
+  try { saved = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch { saved = new Set(); }
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify([...saved])); } catch {} };
+  const slugOf = (card) => new URL(card.querySelector('.card__media').href).searchParams.get('t');
+
   // ---------- Library filters ----------
   const chips = $$('.chip[data-filter]');
   const cards = $$('#grid .card');
   const empty = $('.grid__empty');
+  const emptySaved = $('.grid__empty-saved');
   let filter = 'all';
 
   const render = () => {
@@ -39,7 +47,8 @@
     });
     let shown = 0;
     cards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.cat === filter || card.dataset.tier === filter;
+      const match = filter === 'saved' ? saved.has(slugOf(card))
+        : filter === 'all' || card.dataset.cat === filter || card.dataset.tier === filter;
       card.hidden = !match;
       if (match) {
         card.style.animation = 'none';
@@ -50,11 +59,34 @@
       }
     });
     if (empty) empty.hidden = shown > 0;
+    if (emptySaved) emptySaved.hidden = !(filter === 'saved' && shown === 0);
+    if (empty && filter === 'saved') empty.hidden = true;
   };
 
   const applyFilter = (f) => { filter = f; render(); };
   chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter)));
   $$('[data-jump]').forEach((a) => a.addEventListener('click', () => applyFilter(a.dataset.jump)));
+  // arriving from another page with ?show=saved (or free, effects…)
+  const show = new URLSearchParams(location.search).get('show');
+  if (show && cards.length) applyFilter(show);
+
+  // save buttons on the cards
+  const paintSave = (btn, on) => {
+    const name = btn.closest('.card').querySelector('h3').textContent;
+    btn.classList.toggle('is-saved', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? `Remove ${name} from saved` : `Save ${name}`);
+  };
+  $$('.card .save').forEach((btn) => {
+    const slug = slugOf(btn.closest('.card'));
+    paintSave(btn, saved.has(slug));
+    btn.addEventListener('click', () => {
+      saved.has(slug) ? saved.delete(slug) : saved.add(slug);
+      store();
+      paintSave(btn, saved.has(slug));
+      if (filter === 'saved') render();
+    });
+  });
 
   // ---------- Active section in the sidebar ----------
   const sectionLinks = $$('.side-link[data-section]');
