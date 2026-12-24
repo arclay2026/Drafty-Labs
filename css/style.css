@@ -202,12 +202,13 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 /* desktop: first row starts level with the sidebar nav panel */
 @media (min-width: 1024px) { .library { padding-top: calc(var(--head-h) + var(--gap)); } }
 
-/* 3 columns; each row holds one image shape (tall or wide), so rows line up exactly */
-.grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 3vw, 44px) clamp(14px, 1.6vw, 24px);
-  align-items: end;   /* names sit on one line per row */
-}
+/* Justified rows: tall and wide images mixed. Each card grows in proportion to its
+   image ratio (--r), so every image in a row has exactly the same height and the
+   row runs flush edge to edge. Nothing is cropped. */
+.grid { display: grid; gap: clamp(28px, 3vw, 44px); }
+.grid__row { display: flex; gap: clamp(14px, 1.6vw, 24px); }
+.grid__row:not(:has(.card:not([hidden]))) { display: none; }
+.grid__row .card { flex: var(--r) 1 0; min-width: 0; }
 .card { animation: cardIn .6s var(--ease) both; }
 .card[hidden] { display: none; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
@@ -224,7 +225,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 }
 .card__media:hover .card__view, .card__media:focus-visible .card__view { opacity: 1; transform: none; }
 .card__body { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; }
-.card__body h3 { font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
+.card__body h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
 .price { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; padding-top: 1px; }
 .price--free { color: var(--blue); }
 .grid__empty { color: var(--muted); padding: 60px 0; text-align: center; }
@@ -315,7 +316,6 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   .inside__in { grid-template-columns: 1fr; }
 }
 @media (max-width: 1180px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 1023px) {
   /* phones / tablets: page flows normally, sidebar becomes a floating drawer */
@@ -343,7 +343,8 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 @media (max-width: 760px) {
   .section-head { grid-template-columns: 1fr; }
   .section-head__note { justify-self: start; }
-  .grid { grid-template-columns: 1fr; }
+  .grid__row { flex-direction: column; gap: clamp(28px, 3vw, 44px); }
+  .grid__row .card { flex: none; }
   .ps__body { grid-template-columns: 1fr; }
   .ps__layers { border-left: 0; border-top: 1px solid #2f2f33; }
   .footer__cols { grid-template-columns: repeat(2, 1fr); }
