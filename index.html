@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261224143222">
+  <link rel="stylesheet" href="css/style.css?v=20261224143358">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -65,7 +65,6 @@
       <a href="#library" class="drop" data-jump="free">
         <img src="assets/templates/VHS%20Text%20Effect.png" alt="" width="64" height="48">
         <span>
-          <span class="drop__tag mono">New drop</span>
           <span class="drop__title">VHS Text is free</span>
         </span>
         <span class="drop__arrow" aria-hidden="true">→</span>
@@ -126,14 +125,13 @@
     <section class="inside" id="inside">
       <div class="wrap inside__in">
         <div class="inside__copy">
-          <p class="eyebrow mono">(03) Inside the file</p>
           <h2 class="h2">Built the way <em>you'd</em> build it.</h2>
           <p class="inside__lead">No flattened mess, no mystery layers. Open any Drafty Labs PSD and it reads like a file from a senior designer's desktop.</p>
           <ol class="features">
-            <li><span class="mono">01</span><div><h3>Smart objects</h3><p>Double-click, paste your design, save. The effect rebuilds itself.</p></div></li>
-            <li><span class="mono">02</span><div><h3>Named, grouped layers</h3><p>Every adjustment is labelled and editable — tweak it, or leave it.</p></div></li>
-            <li><span class="mono">03</span><div><h3>High-res output</h3><p>Full-resolution files, ready for print, pitch decks and socials.</p></div></li>
-            <li><span class="mono">04</span><div><h3>Commercial license</h3><p>Use it for client work, products and campaigns. No credit required.</p></div></li>
+            <li><div><h3>Smart objects</h3><p>Double-click, paste your design, save. The effect rebuilds itself.</p></div></li>
+            <li><div><h3>Named, grouped layers</h3><p>Every adjustment is labelled and editable — tweak it, or leave it.</p></div></li>
+            <li><div><h3>High-res output</h3><p>Full-resolution files, ready for print, pitch decks and socials.</p></div></li>
+            <li><div><h3>Commercial license</h3><p>Use it for client work, products and campaigns. No credit required.</p></div></li>
           </ol>
         </div>
 
@@ -165,13 +163,12 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow mono">(04) Pricing</p>
             <h2 class="h2">Start free. <em>Go all in</em> when you're ready.</h2>
           </div>
         </div>
         <div class="plans">
           <article class="plan reveal">
-            <p class="plan__name mono">Free</p>
+            <p class="plan__name">Free</p>
             <p class="plan__price">$0</p>
             <p class="plan__desc">Hand-picked packs to try the workflow.</p>
             <ul>
@@ -182,7 +179,7 @@
             <a href="#library" class="btn btn--ghost btn--block" data-jump="free">Get free packs</a>
           </article>
           <article class="plan reveal">
-            <p class="plan__name mono">Single</p>
+            <p class="plan__name">Single</p>
             <p class="plan__price">$9<small>–$12</small></p>
             <p class="plan__desc">Buy just the file you need for the job.</p>
             <ul>
@@ -193,7 +190,7 @@
             <a href="#library" class="btn btn--ghost btn--block">Browse Pro</a>
           </article>
           <article class="plan plan--feature reveal">
-            <p class="plan__name mono">All-Access <span class="tag tag--accent">Best value</span></p>
+            <p class="plan__name">All-Access</p>
             <p class="plan__price">$39<small>/year</small></p>
             <p class="plan__desc">Every template, every future drop.</p>
             <ul>
@@ -222,28 +219,26 @@
     <div class="wrap">
       <div class="footer__top">
         <form class="signup" onsubmit="event.preventDefault(); this.classList.add('is-done');">
-          <label for="email" class="eyebrow mono">Get new drops first</label>
           <div class="signup__row">
-            <input id="email" type="email" placeholder="you@studio.com" required>
+            <input id="email" type="email" aria-label="Email address" placeholder="you@studio.com" required>
             <button class="btn btn--light" type="submit">Subscribe</button>
           </div>
           <p class="signup__ok mono">You're on the list. ✦</p>
         </form>
         <div class="footer__cols">
-          <div><p class="mono">Shop</p><a href="#library">All templates</a><a href="#library" data-jump="effects">Text effects</a><a href="#library" data-jump="free">Free</a></div>
-          <div><p class="mono">Studio</p><a href="#">About</a><a href="#">License</a><a href="#">Contact</a></div>
-          <div><p class="mono">Follow</p><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Behance</a></div>
+          <div><a href="#library">All templates</a><a href="#library" data-jump="effects">Text effects</a><a href="#library" data-jump="free">Free</a></div>
+          <div><a href="#">About</a><a href="#">License</a><a href="#">Contact</a></div>
+          <div><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Behance</a></div>
         </div>
       </div>
       <div class="footer__word" aria-hidden="true">Drafty Labs</div>
-      <div class="footer__bottom mono">
+      <div class="footer__bottom">
         <span>© <span id="year">2026</span> Drafty Labs</span>
-        <span>Great design, but faster.</span>
       </div>
     </div>
   </footer>
   </div>
 
-  <script src="js/main.js?v=20261224143222" defer></script>
+  <script src="js/main.js?v=20261224143358" defer></script>
 </body>
 </html>

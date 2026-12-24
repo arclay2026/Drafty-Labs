@@ -176,7 +176,6 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .drop:hover { border-color: var(--line-2); background: var(--ink-2); }
 .drop img { width: 52px; height: 40px; object-fit: cover; border-radius: 6px; }
 .drop > span:nth-child(2) { display: grid; gap: 2px; min-width: 0; }
-.drop__tag { color: var(--blue); font-size: 9.5px; }
 .drop__title { font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .drop__arrow { color: var(--muted); padding-right: 6px; transition: transform .3s var(--ease); }
 .drop:hover .drop__arrow { transform: translateX(3px); color: var(--paper); }
@@ -228,9 +227,8 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .inside { padding: clamp(80px, 10vw, 150px) 0; background: var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .inside__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 100px); align-items: center; }
 .inside__lead { color: var(--text-2); font-size: 18px; max-width: 480px; margin: 24px 0 40px; letter-spacing: -0.01em; }
-.features li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 20px 0; border-top: 1px solid var(--line); }
+.features li { padding: 20px 0; border-top: 1px solid var(--line); }
 .features li:last-child { border-bottom: 1px solid var(--line); }
-.features .mono { color: var(--blue); padding-top: 5px; }
 .features h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.025em; }
 .features p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 
@@ -258,7 +256,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .pricing { padding: clamp(80px, 10vw, 150px) 0; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.4vw, 20px); }
 .plan { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 2.6vw, 36px); }
-.plan__name { display: flex; align-items: center; justify-content: space-between; color: var(--muted); }
+.plan__name { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 .plan__price { font-size: clamp(52px, 5.4vw, 84px); letter-spacing: -0.055em; font-weight: 500; line-height: 1; margin: 36px 0 12px; }
 .plan__price small { font-size: .32em; letter-spacing: -0.02em; color: var(--muted); margin-left: 4px; }
 .plan__desc { color: var(--text-2); padding-bottom: 24px; border-bottom: 1px solid var(--line); }
@@ -266,7 +264,8 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
 .plan li { padding-left: 24px; position: relative; font-size: 15px; }
 .plan li::before { content: "✦"; position: absolute; left: 0; top: 1px; font-size: 11px; color: var(--blue); }
 .plan--feature { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.plan--feature .plan__name, .plan--feature .plan__price small { color: rgba(255,255,255,.55); }
+.plan--feature .plan__price small { color: rgba(255,255,255,.55); }
+.plan--feature .plan__name { color: #fff; }
 .plan--feature .plan__desc { color: rgba(255,255,255,.78); border-color: rgba(255,255,255,.16); }
 .plan--feature li::before { color: var(--blue); }
 
@@ -298,7 +297,7 @@ html::-webkit-scrollbar, .page::-webkit-scrollbar { display: none; width: 0; hei
   font-size: clamp(56px, 22cqi, 340px); line-height: .8; letter-spacing: -0.065em; font-weight: 500;
   white-space: nowrap; margin: clamp(56px, 8vw, 120px) 0 0; padding-bottom: .2em; transform: translateX(-0.04em);
 }
-.footer__bottom { display: flex; justify-content: space-between; color: var(--muted); padding: 24px 0 28px; border-top: 1px solid var(--line); margin-top: clamp(16px, 2vw, 28px); }
+.footer__bottom { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; padding: 24px 0 28px; border-top: 1px solid var(--line); margin-top: clamp(16px, 2vw, 28px); }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
