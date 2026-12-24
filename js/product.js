@@ -4,7 +4,7 @@
     'glitch-fx':    { name: 'Glitch FX',    price: '$9',  free: false },
     'vhs-text':     { name: 'VHS Text Photoshop Effect', price: 'Free', free: true },
     'grunge-type':  { name: 'Grungy Text Photoshop Effect', price: 'Free', free: true },
-    'fluted-glass': { name: 'Fluted Glass', price: '$12', free: false },
+    'fluted-glass': { name: 'Fluted Glass Photoshop Effect', price: '$12', free: false },
     'blaze':        { name: 'Blaze',        price: '$9',  free: false },
     'xerox-print':  { name: 'Xerox Print',  price: '$9',  free: false },
     'motion-blur':  { name: 'Motion Blur',  price: '$9',  free: false },
